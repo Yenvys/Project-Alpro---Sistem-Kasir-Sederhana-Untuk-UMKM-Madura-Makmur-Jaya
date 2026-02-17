@@ -1,0 +1,122 @@
+[
+  {
+    "kode": "MIE INSTANT",
+    "nama": "mie instant",
+    "harga": 3500.0,
+    "stok": 480
+  },
+  {
+    "kode": "TELOR",
+    "nama": "telor",
+    "harga": 2500.0,
+    "stok": 388
+  },
+  {
+    "kode": "TEH BOTOL",
+    "nama": "teh botol",
+    "harga": 5000.0,
+    "stok": 388
+  },
+  {
+    "kode": "KOPI",
+    "nama": "kopi",
+    "harga": 2500.0,
+    "stok": 195
+  },
+  {
+    "kode": "MARIMAS",
+    "nama": "marimas",
+    "harga": 2500.0,
+    "stok": 293
+  },
+  {
+    "kode": "TEH GELAS",
+    "nama": "teh gelas",
+    "harga": 1000.0,
+    "stok": 400
+  },
+  {
+    "kode": "ROKOK",
+    "nama": "rokok",
+    "harga": 24000.0,
+    "stok": 293
+  },
+  {
+    "kode": "SNACK",
+    "nama": "snack",
+    "harga": 2000.0,
+    "stok": 578
+  },
+  {
+    "kode": "PERMEN",
+    "nama": "permen",
+    "harga": 500.0,
+    "stok": 2000
+  },
+  {
+    "kode": "BERAS",
+    "nama": "beras kg",
+    "harga": 15000.0,
+    "stok": 155
+  },
+  {
+    "kode": "GAS",
+    "nama": "gas",
+    "harga": 23000.0,
+    "stok": 117
+  },
+  {
+    "kode": "KECAP",
+    "nama": "kecap",
+    "harga": 15000,
+    "stok": 120
+  },
+  {
+    "kode": "SAOS",
+    "nama": "saos",
+    "harga": 12000.0,
+    "stok": 119
+  },
+  {
+    "kode": "AQUA",
+    "nama": "aqua",
+    "harga": 5000.0,
+    "stok": 193
+  },
+  {
+    "kode": "TEH PUCUK",
+    "nama": "teh pucuk",
+    "harga": 5000.0,
+    "stok": 116
+  },
+  {
+    "kode": "ES BATU",
+    "nama": "es batu",
+    "harga": 2000,
+    "stok": 40
+  },
+  {
+    "kode": "SANDAL",
+    "nama": "sandal",
+    "harga": 15000.0,
+    "stok": 29
+  },
+  {
+    "kode": "SAMBEL ABC",
+    "nama": "sambal abc",
+    "harga": 2000,
+    "stok": 200
+  },
+  {
+    "kode": "KACANG",
+    "nama": "kacang",
+    "harga": 2000,
+    "stok": 194
+  },
+  {
+    "kode": "sabun",
+    "nama": "sabun",
+    "harga": 5000,
+    "stok": 20
+  }
+]

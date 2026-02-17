@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sistem Kasir - Madura Makmur</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-cash-register"></i> Sistem Kasir</h1>
+            <p>Pengelolaan data barang dan transaksi penjualan UMKM</p>
+        </header>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <ul class="menu-list">
+                    <li><a href="#dashboard" class="active"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+                    <li><a href="#data-barang"><i class="fas fa-boxes"></i> Data Barang</a></li>
+                    <li><a href="#tambah-barang"><i class="fas fa-plus-circle"></i> Tambah Barang</a></li>
+                    <li><a href="#update-barang"><i class="fas fa-edit"></i> Update Barang</a></li>
+                    <li><a href="#cari-barang"><i class="fas fa-search"></i> Cari Barang</a></li>
+                    <li><a href="#transaksi"><i class="fas fa-shopping-cart"></i> Transaksi</a></li>
+                    <li><a href="#riwayat"><i class="fas fa-history"></i> Riwayat Transaksi</a></li>
+                    <li><a href="#rekap"><i class="fas fa-chart-line"></i> Rekap Pendapatan</a></li>
+                </ul>
+            </div>
+
+            <div class="content">
+                <!-- Dashboard -->
+                <div id="dashboard" class="content-section active">
+                    <h2 class="section-title">Dashboard</h2>
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <i class="fas fa-boxes"></i>
+                            <h3 id="total-barang">0</h3>
+                            <p>Total Barang</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-receipt"></i>
+                            <h3 id="total-transaksi">0</h3>
+                            <p>Total Transaksi</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-money-bill-wave"></i>
+                            <h3 id="total-pendapatan">Rp 0</h3>
+                            <p>Total Pendapatan</p>
+                        </div>
+                        <div class="stat-card">
+                            <i class="fas fa-cubes"></i>
+                            <h3 id="stok-tersedia">0</h3>
+                            <p>Stok Tersedia</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-guide">
+                        <h3><i class="fas fa-info-circle"></i> Panduan Penggunaan</h3>
+                        <p>Sistem kasir ini mengimplementasikan semua fungsi yang ada dalam flowchart dan pseudocode:</p>
+                        <ul class="guide-list-new">
+                            <li><strong>Data Barang:</strong> Melihat semua barang yang tersedia</li>
+                            <li><strong>Tambah Barang:</strong> Menambahkan barang baru ke sistem</li>
+                            <li><strong>Update Barang:</strong> Mengubah harga atau stok barang</li>
+                            <li><strong>Cari Barang:</strong> Mencari barang berdasarkan kode atau nama</li>
+                            <li><strong>Transaksi Penjualan:</strong> Proses pembelian barang oleh pelanggan</li>
+                            <li><strong>Riwayat Transaksi:</strong> Melihat catatan transaksi terakhir</li>
+                            <li><strong>Rekap Pendapatan:</strong> Ringkasan pendapatan dan jumlah transaksi</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Data Barang dengan Pagination -->
+                <div id="data-barang" class="content-section">
+                    <h2 class="section-title">Daftar Barang</h2>
+                    <div style="overflow-x: auto;">
+                        <table id="barang-table">
+                            <thead>
+                                <tr><th>Kode</th><th>Nama</th><th>Harga</th><th>Stok</th></tr>
+                            </thead>
+                            <tbody id="data-barang-body"></tbody>
+                        </table>
+                    </div>
+                    
+                    <!-- Pagination Controls -->
+                    <div class="pagination-container">
+                        <div class="pagination-info">
+                            Menampilkan <span id="page-info">0-0</span> dari <span id="total-items">0</span> barang
+                        </div>
+                        <div class="pagination-controls">
+                            <button id="prev-page" class="pagination-btn" disabled>
+                                <i class="fas fa-chevron-left"></i> Sebelumnya
+                            </button>
+                            <div class="page-numbers" id="page-numbers"></div>
+                            <button id="next-page" class="pagination-btn" disabled>
+                                Selanjutnya <i class="fas fa-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tambah Barang -->
+                <div id="tambah-barang" class="content-section">
+                    <h2 class="section-title">Tambah Barang</h2>
+                    <form id="form-tambah-barang">
+                        <div class="form-group-spaced">
+                            <label for="kode-barang"><i class="fas fa-barcode"></i> Kode Barang</label>
+                            <input type="text" id="kode-barang" class="form-control" placeholder="Misal: BRG001" required>
+                        </div>
+                        
+                        <div class="form-group-spaced">
+                            <label for="nama-barang"><i class="fas fa-tag"></i> Nama Barang</label>
+                            <input type="text" id="nama-barang" class="form-control" placeholder="Misal: Buku Tulis" required>
+                        </div>
+                        
+                        <div class="form-group-spaced">
+                            <label for="harga-barang"><i class="fas fa-money-bill"></i> Harga</label>
+                            <input type="number" id="harga-barang" class="form-control" placeholder="Misal: 5000" min="1" required>
+                        </div>
+                        
+                        <div class="form-group-spaced">
+                            <label for="stok-barang"><i class="fas fa-box"></i> Stok Awal</label>
+                            <input type="number" id="stok-barang" class="form-control" placeholder="Misal: 100" min="0" required>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Simpan Barang
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Update Barang -->
+                <div id="update-barang" class="content-section">
+                    <h2 class="section-title">Update Barang</h2>
+                    
+                    <div class="search-update-area">
+                        <div class="form-group-spaced">
+                            <label for="cari-kode-update"><i class="fas fa-search"></i> Cari Barang</label>
+                            <div class="input-group">
+                                <input type="text" id="cari-kode-update" class="form-control" placeholder="Masukkan kode barang...">
+                                <div class="input-group-icon">
+                                    <i class="fas fa-search"></i>
+                                </div>
+                            </div>
+                            <small class="form-text">Ketik kode barang lalu tekan Enter</small>
+                        </div>
+                        
+                        <div id="update-form" style="display:none;">
+                            <div class="barang-info-card">
+                                <h4><i class="fas fa-box"></i> Informasi Barang</h4>
+                                <div id="update-info"></div>
+                            </div>
+                            
+                            <div class="update-options">
+                                <h4><i class="fas fa-edit"></i> Pilih Yang Ingin Diupdate</h4>
+                                <div class="radio-group">
+                                    <label class="radio-option">
+                                        <input type="radio" name="update-type" value="harga" checked>
+                                        <span class="radio-custom"></span>
+                                        <span class="radio-label">Update Harga</span>
+                                    </label>
+                                    
+                                    <label class="radio-option">
+                                        <input type="radio" name="update-type" value="stok">
+                                        <span class="radio-custom"></span>
+                                        <span class="radio-label">Update Stok</span>
+                                    </label>
+                                </div>
+                                
+                                <div class="form-group-spaced">
+                                    <label id="update-label">Nilai Harga Baru</label>
+                                    <input type="number" id="update-value" class="form-control" placeholder="Masukkan nilai baru..." min="1">
+                                    <small class="form-text" id="update-hint"></small>
+                                </div>
+                                
+                                <div class="button-group">
+                                    <button id="btn-save-update" class="btn btn-primary">
+                                        <i class="fas fa-save"></i> Simpan Perubahan
+                                    </button>
+                                    <button id="btn-cancel-update" class="btn btn-secondary">
+                                        <i class="fas fa-times"></i> Batal
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Cari Barang -->
+                <div id="cari-barang" class="content-section">
+                    <h2 class="section-title">Cari Barang</h2>
+                    <div class="form-group-spaced">
+                        <label for="input-cari"><i class="fas fa-search"></i> Cari Barang</label>
+                        <div class="input-group">
+                            <input type="text" id="input-cari" class="form-control" placeholder="Cari berdasarkan kode atau nama...">
+                            <div class="input-group-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                        </div>
+                    </div>
+                    <div id="hasil-cari" style="margin-top: 20px;"></div>
+                </div>
+
+                <!-- Transaksi -->
+                <div id="transaksi" class="content-section">
+                    <h2 class="section-title">Transaksi Penjualan</h2>
+                    
+                    <div class="form-group-spaced">
+                        <label for="kode-trx"><i class="fas fa-barcode"></i> Scan atau Ketik Kode Barang</label>
+                        <div class="input-group">
+                            <input type="text" id="kode-trx" class="form-control" placeholder="Scan kode barang atau ketik kode lalu tekan Enter...">
+                            <div class="input-group-icon">
+                                <i class="fas fa-barcode"></i>
+                            </div>
+                        </div>
+                        <small class="form-text">Tekan Enter setelah memasukkan kode</small>
+                    </div>
+                    
+                    <div id="cart-area">
+                        <h4><i class="fas fa-shopping-cart"></i> Keranjang Belanja</h4>
+                        
+                        <div style="overflow-x: auto;">
+                            <table id="cart-table">
+                                <thead>
+                                    <tr>
+                                        <th>Nama Barang</th>
+                                        <th>Jumlah</th>
+                                        <th>Subtotal</th>
+                                        <th>Aksi</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="cart-body">
+                                    <tr>
+                                        <td colspan="4" class="cart-empty">
+                                            <i class="fas fa-shopping-cart"></i>
+                                            <h4>Keranjang Kosong</h4>
+                                            <p>Tambahkan barang dengan memasukkan kode di atas</p>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <div class="total-display">
+                            Total Belanja: <span id="total-belanja">Rp 0</span>
+                        </div>
+                        
+                        <button id="btn-checkout" class="checkout-btn">
+                            <i class="fas fa-credit-card"></i> Proses Pembayaran
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Riwayat Transaksi -->
+                <div id="riwayat" class="content-section">
+                    <h2 class="section-title">Riwayat Transaksi</h2>
+                    <div style="overflow-x: auto;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Waktu</th>
+                                    <th>ID Transaksi</th>
+                                    <th>Total</th>
+                                    <th>Aksi</th>
+                                </tr>
+                            </thead>
+                            <tbody id="riwayat-body">
+                                <tr>
+                                    <td colspan="4" class="empty-state">
+                                        <i class="fas fa-history"></i>
+                                        <p>Belum ada transaksi</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Rekap Pendapatan -->
+                <div id="rekap" class="content-section">
+                    <h2 class="section-title">Rekap Pendapatan</h2>
+                    <div class="rekap-container">
+                        <div class="rekap-card">
+                            <h3><i class="fas fa-calendar-day"></i> Hari Ini</h3>
+                            <p id="pendapatan-hari-ini">Rp 0</p>
+                            <small id="transaksi-hari-ini">0 transaksi</small>
+                        </div>
+                        <div class="rekap-card">
+                            <h3><i class="fas fa-calendar-week"></i> Minggu Ini</h3>
+                            <p id="pendapatan-minggu-ini">Rp 0</p>
+                            <small id="transaksi-minggu-ini">0 transaksi</small>
+                        </div>
+                        <div class="rekap-card">
+                            <h3><i class="fas fa-calendar-alt"></i> Bulan Ini</h3>
+                            <p id="pendapatan-bulan-ini">Rp 0</p>
+                            <small id="transaksi-bulan-ini">0 transaksi</small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
