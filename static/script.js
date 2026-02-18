@@ -326,6 +326,34 @@ const updateDashboard = () => {
     document.getElementById('stok-tersedia').innerText = totalStok;
 };
 
+//CHART
+function loadChart() {
+    fetch('/api/transaksi/rekap')
+    .then(res => res.json())
+    .then(data => {
+
+        const ctx = document.getElementById('salesChart');
+
+        new Chart(ctx, {
+            type: 'bar',
+            data: {
+                labels: ['Hari Ini', 'Minggu Ini', 'Bulan Ini'],
+                datasets: [{
+                    label: 'Pendapatan',
+                    data: [
+                        data.hari_ini.pendapatan,
+                        data.minggu_ini.pendapatan,
+                        data.bulan_ini.pendapatan
+                    ]
+                }]
+            }
+        });
+    });
+}
+
+document.addEventListener("DOMContentLoaded", loadChart);
+
+
 // ==================== FORM HANDLERS ====================
 // Handler untuk form tambah barang
 const formTambahBarang = document.getElementById('form-tambah-barang');

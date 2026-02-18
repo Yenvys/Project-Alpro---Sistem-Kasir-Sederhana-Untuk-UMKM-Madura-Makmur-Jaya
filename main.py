@@ -102,26 +102,64 @@ def save_transaksi():
     data = request.json
     if 'keranjang' not in data or 'total_bayar' not in data:
         return jsonify({"success": False, "message": "Data tidak lengkap"}), 400
-    
+
     init_files()
+
     trx_id = datetime.now().strftime("TRX%Y%m%d%H%M%S")
     waktu = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
-    
-    with open(TRANSAKSI_FILE, "a", newline="", encoding="utf-8") as f:
-        writer = csv.writer(f)
-        for item in data['keranjang']:
-            writer.writerow([waktu, trx_id, item["kode"], item["nama"], item["qty"], 
-                           item["harga"], item["subtotal"], data['total_bayar']])
-    
+
     barang_list = load_barang()
+    barang_map = {b['kode']: b for b in barang_list}
+
     for item in data['keranjang']:
-        for b in barang_list:
-            if b['kode'] == item['kode']:
-                b['stok'] -= item['qty']
-                break
+        kode = item['kode']
+        qty = item['qty']
+
+        if kode not in barang_map:
+            return jsonify({
+                "success": False,
+                "message": f"Barang dengan kode {kode} tidak ditemukan"
+            }), 400
+
+        if barang_map[kode]['stok'] < qty:
+            return jsonify({
+                "success": False,
+                "message": f"Stok tidak cukup untuk {barang_map[kode]['nama']}"
+            }), 400
+
+    try:
+        for item in data['keranjang']:
+            kode = item['kode']
+            qty = item['qty']
+            barang_map[kode]['stok'] -= qty
     
-    save_barang(barang_list)
-    return jsonify({"success": True, "trx_id": trx_id})
+        save_barang(barang_list)
+    
+        with open(TRANSAKSI_FILE, "a", newline="", encoding="utf-8") as f:
+            writer = csv.writer(f)
+            for item in data['keranjang']:
+                writer.writerow([
+                    waktu,
+                    trx_id,
+                    item["kode"],
+                    item["nama"],
+                    item["qty"],
+                    item["harga"],
+                    item["subtotal"],
+                    data['total_bayar']
+                ])
+    
+    except Exception as e:
+        return jsonify({
+            "success": False,
+            "message": "Terjadi kesalahan sistem"
+        }), 500
+
+    return jsonify({
+        "success": True,
+        "trx_id": trx_id
+    })
+
 
 @app.route('/api/transaksi/stats', methods=['GET'])
 def get_transaction_stats():

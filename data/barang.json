@@ -3,7 +3,7 @@
     "kode": "MIE INSTANT",
     "nama": "mie instant",
     "harga": 3500.0,
-    "stok": 480
+    "stok": 477
   },
   {
     "kode": "TELOR",
@@ -21,7 +21,7 @@
     "kode": "KOPI",
     "nama": "kopi",
     "harga": 2500.0,
-    "stok": 195
+    "stok": 192
   },
   {
     "kode": "MARIMAS",
@@ -114,9 +114,15 @@
     "stok": 194
   },
   {
-    "kode": "sabun",
+    "kode": "SABUN",
     "nama": "sabun",
     "harga": 5000,
     "stok": 20
+  },
+  {
+    "kode": "SHAMPO",
+    "nama": "shampo",
+    "harga": 1000,
+    "stok": 0
   }
 ]

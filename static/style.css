@@ -1,20 +1,109 @@
 /* ==================== VARIABLES & BASE STYLING ==================== */
-:root {
-    --primary-color: #1e3c72;
-    --secondary-color: #2a5298;
-    --success-color: #28a745;
-    --danger-color: #dc3545;
-    --warning-color: #ffc107;
-    --info-color: #17a2b8;
-    --dark-color: #333;
-    --light-color: #f5f7fa;
-    --gray-color: #6c757d;
-    --border-color: #e9ecef;
-    --shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+ :root {
+    --primary-color: #6366f1;
+    --secondary-color: #4139d0;
+    --success-color: #22c55e;
+    --danger-color: #ef4444;
+    --warning-color: #f59e0b;
+    --info-color: #06b6d4;
+    --dark-color: #0f172a;
+    --light-color: #f1f5f9;
+    --gray-color: #64748b;
+    --border-color: #e2e8f0;
+    --shadow: 0 10px 25px rgba(0,0,0,0.08);
     --border-radius: 10px;
     --transition: all 0.3s ease;
-    --font-size-base: 16px;
+    --border-radius: 16px;
 }
+
+@media (min-width: 1024px) {
+    .content,
+    .stat-card,
+    .rekap-card,
+    .sidebar {
+        animation: zoomSmooth 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+}
+
+@keyframes zoomSmooth {
+    from {
+        opacity: 2;
+        transform: scale(0.96);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.btn,
+.menu-list a,
+.stat-card,
+.rekap-card,
+.content,
+.sidebar,
+.content-section {
+    transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@media (min-width: 1024px) {
+
+    .content,
+    .stat-card,
+    .rekap-card,
+    .sidebar {
+        opacity: 0;
+        transform: scale(0.96);
+        animation: zoomSmooth 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+}
+
+@keyframes zoomSmooth {
+    0% {
+        opacity: 0;
+        transform: scale(0.96);
+    }
+    100% {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+.content-section {
+    opacity: 0;
+    transform: scale(0.98);
+}
+
+.content-section.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.menu-list a {
+    will-change: transform;
+}
+
+.menu-list a:hover,
+.menu-list a.active {
+    transform: translateX(3px); /* sebelumnya 5px */
+}
+
+.btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+}
+
+.content,
+.stat-card,
+.rekap-card,
+.sidebar,
+.menu-list a {
+    transform: translateZ(0);
+    backface-visibility: hidden;
+}
+
+/*----
 
 /* Reset default browser styling */
 * {

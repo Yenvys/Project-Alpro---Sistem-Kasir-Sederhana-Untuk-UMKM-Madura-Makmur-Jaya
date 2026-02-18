@@ -55,6 +55,11 @@
                         </div>
                     </div>
                     
+                    <div style="margin-top:30px;">
+                        <canvas id="salesChart"></canvas>
+                    </div>
+
+                    
                     <div class="dashboard-guide">
                         <h3><i class="fas fa-info-circle"></i> Panduan Penggunaan</h3>
                         <p>Sistem kasir ini mengimplementasikan semua fungsi yang ada dalam flowchart dan pseudocode:</p>
@@ -302,5 +307,6 @@
     </div>
     
     <script src="{{ url_for('static', filename='script.js') }}"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </body>
 </html>
