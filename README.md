@@ -1,51 +1,94 @@
->Sistem Kasir Madura Makmur
+# Sistem Kasir Madura Makmur
 
 Sistem Kasir Madura Makmur adalah aplikasi manajemen penjualan dan inventaris berbasis web yang dirancang untuk UMKM. Aplikasi ini memfasilitasi pencatatan barang, pemrosesan transaksi penjualan, hingga pelaporan pendapatan secara real-time.
 
->Fitur Utama
-    1. Dashboard Statistik: Menampilkan total barang, total transaksi, total pendapatan, dan sisa stok secara ringkas.
-    2. Manajemen Inventaris: Mendukung penambahan barang baru serta pembaruan harga atau stok pada barang yang sudah terdaftar.
-    3. Pencarian Barang: Fitur pencarian dinamis berdasarkan kode atau nama barang.
-    4. Sistem Kasir (Transaksi): Pemrosesan transaksi dengan fitur keranjang belanja, validasi stok otomatis, dan perhitungan subtotal.
-    5. Riwayat Transaksi: Pencatatan rincian setiap transaksi yang telah berhasil dilakukan.
-    6. Rekapitulasi Pendapatan: Laporan otomatis untuk periode harian, mingguan, dan bulanan.
-    
-Arsitektur TeknologiAplikasi ini dibangun menggunakan tatanan teknologi sebagai berikut:
->   Komponen            Teknologi
-    Backend             Python 3 dengan Flask Framework
-    Frontend            HTML5, CSS3, Vanilla JavaScript
-    Database            Local Storage (JSON untuk data barang, CSV untuk transaksi)
-    Library             IkonFontAwesome 6.4.0
+---
 
->Struktur Direktori
+## Fitur Utama
+
+- **Dashboard Statistik**  
+  Menampilkan total barang, total transaksi, total pendapatan, dan sisa stok secara ringkas.
+
+- **Manajemen Inventaris**  
+  Menambah barang baru serta memperbarui harga dan stok barang.
+
+- **Pencarian Barang**  
+  Pencarian dinamis berdasarkan kode atau nama barang.
+
+- **Sistem Kasir (Transaksi)**  
+  Keranjang belanja, validasi stok otomatis, dan perhitungan subtotal.
+
+- **Riwayat Transaksi**  
+  Menyimpan seluruh data transaksi yang telah dilakukan.
+
+- **Rekapitulasi Pendapatan**  
+  Laporan otomatis harian, mingguan, dan bulanan.
+
+---
+
+## Arsitektur Teknologi
+
+| Komponen   | Teknologi |
+|------------|----------|
+| Backend    | Python 3 + Flask |
+| Frontend   | HTML5, CSS3, Vanilla JavaScript |
+| Database   | JSON (barang), CSV (transaksi) |
+| Library    | FontAwesome 6.4.0 |
+
+---
+
+## Struktur Direktori
+
+```
+.
 │
 ├── main.py              # Server Flask dan Logika API
 ├── data/                # Penyimpanan data persisten
-│   ├── barang.json      # Database barang
-│   └── transaksi.csv    # Database riwayat transaksi
-├── static/              # Asset statis
+│   ├── barang.json      # Database barang (JSON)
+│   └── transaksi.csv    # Database riwayat transaksi (CSV)
+├── static/
 │   ├── script.js        # Logika frontend
-│   └── style.css        # Desain antarmuka
-└── templates/           # File template HTML
-    └── index.html       # Antarmuka utama
+│   └── style.css        # Desain ui
+└── templates/
+    └── index.html       # ui utama
+```
 
-Instruksi Instalasi
- > Pastikan Python 3.x telah terinstal pada sistem operasi anda.
- > Instal library Flask dengan perintah : pip install flask
- > Pastikan struktur folder telah sesuai dengan direktori yang dijelaskan di atas.
- > Jalankan aplikasi dengan perintah:python main.py
- > Buka peramban dan akses alamat:http://127.0.0.1:5000
- 
-  Dokumentasi API
-    Sistem ini menyediakan beberapa endpoint API internal:
-    GET /api/barang: Mengambil seluruh data barang.
-    POST /api/barang: Mendaftarkan barang baru ke sistem.
-    POST /api/update_barang: Memperbarui nilai harga atau stok barang tertentu.
-    POST /api/transaksi: Menyimpan data transaksi dan memperbarui stok inventaris.
-    GET /api/transaksi/rekap: Mengambil ringkasan pendapatan berdasarkan rentang waktu.
+---
 
-    Catatan Teknis
-1. Validasi Stok: Sistem menolak transaksi jika jumlah beli melebihi stok tersedia.
-2. Izin Akses: Pastikan aplikasi memiliki write permission pada folder data/.
-3. Keamanan: Dirancang untuk penggunaan Localhost; belum dilengkapi sistem autentikasi.
-4. Pagination: Daftar barang ditampilkan dengan sistem halaman (20 item per halaman).
+## Instalasi & Menjalankan
+
+1. Pastikan Python 3 sudah terinstall  
+2. Install Flask:
+   ```
+   pip install flask
+   ```
+3. Pastikan struktur folder sesuai  
+4. Jalankan aplikasi:
+   ```
+   python main.py
+   ```
+5. Buka browser:
+   ```
+   http://127.0.0.1:5000
+   ```
+
+---
+
+## Dokumentasi API
+
+| Method | Endpoint | Deskripsi |
+|--------|--------|----------|
+| GET | `/api/barang` | Ambil semua data barang |
+| POST | `/api/barang` | Tambah barang baru |
+| POST | `/api/update_barang` | Update harga atau stok |
+| POST | `/api/transaksi` | Simpan transaksi & update stok |
+| GET | `/api/transaksi/rekap` | Ambil rekap pendapatan |
+
+---
+
+## Catatan Teknis
+
+- Sistem akan menolak transaksi jika stok tidak mencukupi  
+- Pastikan folder `data/` punya izin tulis  
+- Belum ada sistem autentikasi (jangan deploy ke publik)  
+- Pagination: 20 item per halaman
